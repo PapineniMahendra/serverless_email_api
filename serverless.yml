@@ -1,0 +1,26 @@
+service: emaiapi
+
+frameworkVersion: '4.14.4'
+
+provider:
+  name: aws
+  runtime: python3.11
+  stage: dev
+  region: us-east-1
+
+plugins:
+  - serverless-offline
+
+functions:
+  sendEmail:
+    handler: handler.send_email_handler
+    timeout: 15
+    events:
+      - http:
+          path: send-email
+          method: post
+          cors: true
+
+custom:
+  serverless-offline:
+    httpPort: 3000
